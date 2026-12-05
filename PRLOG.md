@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- BREAKING: replace chrono with jiff in primer(pr [#347])
+
 ### Changed
 
 - docs-add organisation rules to CLAUDE.md(pr [#344])
@@ -1032,6 +1036,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#333]: https://github.com/jerus-org/gen-orb-mcp/pull/333
 [#344]: https://github.com/jerus-org/gen-orb-mcp/pull/344
 [#345]: https://github.com/jerus-org/gen-orb-mcp/pull/345
+[#347]: https://github.com/jerus-org/gen-orb-mcp/pull/347
 [Unreleased]: https://github.com/jerus-org/gen-orb-mcp/compare/v0.2.6...HEAD
 [0.2.6]: https://github.com/jerus-org/gen-orb-mcp/compare/v0.2.5...v0.2.6
 [0.2.5]: https://github.com/jerus-org/gen-orb-mcp/compare/v0.2.4...v0.2.5
