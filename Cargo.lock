@@ -1215,13 +1215,13 @@ name = "gen-orb-mcp"
 version = "0.2.6"
 dependencies = [
  "anyhow",
- "chrono",
  "clap",
  "config",
  "criterion",
  "git2",
  "git2_credentials",
  "handlebars",
+ "jiff",
  "octocrate",
  "pcu",
  "pmcp",
@@ -1767,6 +1767,7 @@ dependencies = [
  "portable-atomic",
  "portable-atomic-util",
  "serde_core",
+ "windows-link",
 ]
 
 [[package]]

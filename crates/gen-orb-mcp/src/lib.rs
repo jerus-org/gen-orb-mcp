@@ -20,6 +20,10 @@ pub mod migrator;
 pub mod parser;
 pub mod primer;
 
+/// The date type used by [`primer`], re-exported so callers need no matching
+/// `jiff` dependency of their own.
+pub use jiff::civil::Date;
+
 use anyhow::Result;
 use clap::{Parser, Subcommand};
 use generator::CodeGenerator;
@@ -763,7 +767,6 @@ fn run_prime(
     ephemeral: bool,
     dry_run: bool,
 ) -> Result<()> {
-    use chrono::Local;
     use primer::{
         discover_tags, filter_by_date, filter_by_version, since_cutoff, tag_date, PrimeConfig,
     };
@@ -809,7 +812,7 @@ fn run_prime(
         filter_by_version(&all_tags, &earliest)
     } else {
         let since_str = since.unwrap_or("6 months");
-        let today = Local::now().date_naive();
+        let today = primer::today();
         let cutoff = since_cutoff(since_str, today)?;
         // Need dates for each tag
         let tags_with_dates: Vec<primer::TagWithDate> = all_tags

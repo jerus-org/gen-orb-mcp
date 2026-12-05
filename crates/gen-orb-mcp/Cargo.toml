@@ -39,7 +39,7 @@ tracing-subscriber.workspace = true
 tracing-log.workspace = true
 
 # Date/time and semver (for prime command)
-chrono.workspace = true
+jiff.workspace = true
 semver.workspace = true
 
 # GitHub REST API (for publish subcommand)

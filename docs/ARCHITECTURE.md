@@ -192,7 +192,7 @@ Sub-modules:
 |------|-------------|
 | `PrimeConfig` | Input: repo path, orb path, output directories, tag prefix, earliest version |
 | `PrimeResult` | Output: list of discovered versions with counts |
-| `TagWithDate` | A `(semver::Version, chrono::DateTime)` pair from a git tag |
+| `TagWithDate` | A `(semver::Version, jiff::civil::Date)` pair from a git tag |
 | `WorktreeGuard` | RAII guard: creates a temporary git worktree, cleans up on drop |
 
 Key functions:
@@ -281,7 +281,7 @@ checkout_and_parse()  ──► OrbDefinition snapshot
 | `tokio` | 1.52.1 | Async runtime (used in generated servers) |
 | `tracing` / `tracing-subscriber` | workspace | Structured logging |
 | `anyhow` / `thiserror` | workspace | Error handling |
-| `chrono` | 0.4.44 | Timestamp parsing on git tags (prime) |
+| `jiff` | 0.2.38 | Date parsing and arithmetic on git tags (prime) |
 | `semver` | 1.0.28 | Version ordering and comparison (prime, differ) |
 
 ### Generated MCP Server Output

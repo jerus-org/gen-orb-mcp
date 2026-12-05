@@ -22,9 +22,8 @@ yanked = "warn"
 # Both entries below are unmaintained-crate warnings with no patched release.
 # Remove each when `cargo tree -i <crate>` is empty.
 ignore = [
-    # Own use is being migrated to jiff in a separate change; the rest arrives
-    # through pcu, octocrate and pmcp. Tracked: jerus-org/pcu#1153.
-    { id = "RUSTSEC-2026-0543", reason = "chrono is unmaintained; reached through pcu, octocrate and pmcp, and by own use pending migration to jiff" },
+    # Reached only through pcu, octocrate and pmcp. Tracked: jerus-org/pcu#1153.
+    { id = "RUSTSEC-2026-0543", reason = "chrono is unmaintained; reached only through pcu, octocrate and pmcp" },
     # Reached only through trycmd, a dev-dependency (trycmd -> humantime-serde).
     { id = "RUSTSEC-2026-0542", reason = "humantime is unmaintained; reached only through the trycmd dev-dependency" },
 ]
