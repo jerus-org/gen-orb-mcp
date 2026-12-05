@@ -8,4 +8,10 @@ ignore = [
     # as unmaintained with accompanying risks as unsafe. Migration to 
     # safe yaml will require additional work so accetpted in the interim.
     "RUSTSEC-2024-0449",
+    # RUSTSEC-2026-0543: chrono is unmaintained (see deny.toml). Tracked:
+    # jerus-org/pcu#1153.
+    "RUSTSEC-2026-0543",
+    # RUSTSEC-2026-0542: humantime is unmaintained; reached only through the
+    # trycmd dev-dependency.
+    "RUSTSEC-2026-0542",
 ]
