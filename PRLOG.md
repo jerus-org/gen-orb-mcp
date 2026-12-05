@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- docs-add organisation rules to CLAUDE.md(pr [#344])
+
 ## [0.2.6] - 2026-10-25
 
 ### Fixed
@@ -1023,6 +1029,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#332]: https://github.com/jerus-org/gen-orb-mcp/pull/332
 [#330]: https://github.com/jerus-org/gen-orb-mcp/pull/330
 [#333]: https://github.com/jerus-org/gen-orb-mcp/pull/333
+[#344]: https://github.com/jerus-org/gen-orb-mcp/pull/344
+[Unreleased]: https://github.com/jerus-org/gen-orb-mcp/compare/v0.2.6...HEAD
 [0.2.6]: https://github.com/jerus-org/gen-orb-mcp/compare/v0.2.5...v0.2.6
 [0.2.5]: https://github.com/jerus-org/gen-orb-mcp/compare/v0.2.4...v0.2.5
 [0.2.4]: https://github.com/jerus-org/gen-orb-mcp/compare/v0.2.3...v0.2.4
