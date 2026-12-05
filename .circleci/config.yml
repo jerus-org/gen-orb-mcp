@@ -60,6 +60,8 @@ workflows:
       - toolkit/security:
           name: security audit only
           sonarcloud: false
+          # Mirrors deny.toml; each needs a removal condition there.
+          ignore_advisories: RUSTSEC-2026-0543 RUSTSEC-2026-0542
           filters:
             branches:
               only:
@@ -68,6 +70,8 @@ workflows:
       - toolkit/security:
           name: security with sonarcloud
           context: SonarCloud
+          # Mirrors deny.toml; each needs a removal condition there.
+          ignore_advisories: RUSTSEC-2026-0543 RUSTSEC-2026-0542
           filters:
             branches:
               ignore:
