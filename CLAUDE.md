@@ -1,20 +1,41 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Rules for Claude Code working in this repository. They supplement the
+organisation's shared agent rules, which the session's environment attaches as
+a private repository. If that repository is not attached, say so before the
+first commit and stop until the user confirms.
 
-## Project Overview
+## Non-negotiable rules
 
-**gen-orb-mcp** generates Model Context Protocol (MCP) servers from CircleCI orb definitions. This enables AI coding assistants to understand and work with private CircleCI orbs by exposing orb commands, jobs, and executors as MCP resources.
+These hold whether or not the shared rules are loaded.
 
-## Architecture
+- Never commit to `main`. Branch from a freshly fetched `origin/main`.
+- Never merge, approve or close a pull request: open it, return the URL, and
+  recommend closure.
+- Stop and report before any commit, amend or push, and wait for "go",
+  "commit and push" or "commit and pr".
+- Commits are signed as the agent's GitHub account, never as
+  `noreply@anthropic.com`. Check `git var GIT_AUTHOR_IDENT` before the first
+  commit.
+- Report a security finding privately, never in a public issue, PR, comment, doc
+  or commit message. Say nothing public about it, not even that one exists.
+- Never print a token or key.
 
-### Pipeline Overview
+## Overview
+
+**gen-orb-mcp** generates Model Context Protocol (MCP) servers from CircleCI
+orb definitions, so AI coding assistants can work with private orbs by reading
+their commands, jobs and executors as MCP resources. It also diffs orb versions
+into conformance rules and applies them to consumers' `.circleci/` directories.
+The single crate `crates/gen-orb-mcp` is published to crates.io.
+
+Pipeline:
 
 ```
 Orb YAML → Parser → Generator → MCP Server Source → (optional) Binary
 ```
 
-### CLI Commands
+CLI commands:
 
 - **generate**: Parse orb YAML and generate MCP server (binary or source output).
   Optional flags: `--migrations <dir>` embeds conformance rules and enables MCP Tools;
@@ -24,81 +45,74 @@ Orb YAML → Parser → Generator → MCP Server Source → (optional) Binary
   describing what changed. Used to produce the rules files consumed by `--migrations` and `migrate`.
 - **migrate**: Apply conformance rules to a consumer's `.circleci/` directory.
   Supports `--dry-run` to preview changes without writing files.
+- **prime**: Populate `prior-versions/` and `migrations/` from git history,
+  using a sliding window of version tags (default: last 6 months). Idempotent.
 
-## Implementation Status
+Layout:
 
-**Phase 1 MVP Complete** - Released as v0.1.0
-**Phase 2 Migration Tooling Complete** - merged 2026-03-18
+- `crates/gen-orb-mcp/`: the crate (library and CLI).
+- `docs/`: `ARCHITECTURE.md` is the design; `archive/` is superseded material.
+- `orb/`: the CircleCI orb that wraps the binary.
+- `prior-versions/` and `migrations/`: orb version snapshots and conformance
+  rules, produced by the `prime` tooling and embedded in the generated server.
+- `.circleci/`: CI and release workflows. Blocks between `>>> gen-circleci-orb`
+  and `<<< gen-circleci-orb` markers are managed by `gen-circleci-orb update`;
+  do not edit them by hand.
+- `deny.toml`: advisory, licence and ban policy. It is the source of truth for
+  advisory ignores; `.cargo/audit.toml` derives from it (`jci-audit sync`).
+- Generated or derived, never edit by hand: `Cargo.lock`, `PRLOG.md` (pcu),
+  the "update generated MCP server artifacts" commits made by CI.
 
-Implemented:
-- CLI: `generate`, `validate`, `diff`, `migrate` subcommands
-- `OrbParser` — full orb YAML parsing (commands, jobs, executors, parameters)
-- `CodeGenerator` — MCP server source generation using Handlebars templates;
-  supports `with_prior_versions()` and `with_conformance_rules_json()` builder methods
-- `OrbDiffer` — semantic diff producing `Vec<ConformanceRule>` (JobRenamed, JobAbsorbed,
-  ParameterRemoved, EnumValueRemoved, CommandRenamed)
-- `ConsumerParser` — parses consumer `.circleci/*.yml` into a job-graph model;
-  resolves orb aliases to versions; provides `requires_chain()` traversal
-- `Migrator` — plan + apply conformance rules to consumer CI configs with in-place
-  YAML editing that preserves comments and formatting
-- Generated server — multi-version Resources (`orb://v{version}/...`) and MCP Tools
-  (`plan_migration`, `apply_migration`) when `--migrations` is supplied
-- Binary compilation via `cargo build` in generated output directory
+## Development commands
 
-## Output Formats
-
-- **source** (default): Generates Rust source code for the MCP server
-- **binary**: Generates source then compiles to native Linux x86_64 binary
-
-## Privacy Requirements
-
-This tool handles private orbs - generated servers must support:
-- Private Docker registries
-- No telemetry or external data transmission
-- Fully offline operation at runtime
-
-## CI/CD Guidance
-
-### Release Workflow Patterns
-
-This project uses a two-stage release workflow in `.circleci/release.yml`:
-
-1. **calculate-versions**: Computes versions using `nextsv` and persists to workspace
-2. **release-crate**: Reads version from workspace, publishes crate
-3. **release-prlog**: Reads version from workspace, updates PRLOG.md and creates workspace tag
-
-**Key learnings:**
-
-- **Workspace persistence** is the correct way to pass calculated values between CircleCI jobs (not job parameters)
-- **Sequential jobs that push to main** must pull latest before pushing (race condition)
-- **Version overrides** should default to empty string `""` for auto-detection
-
-### nextsv Version Calculation
-
-nextsv uses git tags with prefixes to determine the next version:
-
-| Scope | Tag Prefix | Example |
-|-------|------------|---------|
-| Crate | `<crate-name>-v` | `gen-orb-mcp-v0.1.0` |
-| Workspace | `v` | `v0.1.0` |
-
-**Important:** Crate and workspace tags should be aligned at the same commit when starting a new version series to ensure correct calculations.
-
-### PRLOG.md Maintenance
-
-PRLOG.md contains links to git tags. When tags are renamed or moved:
-- Update the `[Unreleased]` compare link
-- Update version section headers and links
-
-## GitHub Interaction
-
-**Prefer `gh` CLI over direct API calls.** GitHub APIs may be deprecated or changed. The `gh` CLI provides a stable interface:
+What CI runs (`.circleci/config.yml`, toolkit orb jobs):
 
 ```bash
-# Preferred
-gh pr create --title "..." --body "..."
-gh pr view 123
-gh release create v1.0.0
-
-# Avoid direct API calls when gh CLI can accomplish the task
+cargo fmt --all -- --check
+cargo clippy --all --tests --all-features -- -D warnings
+cargo nextest run --workspace --all-features
+cargo test --doc
+cargo audit
+cargo msrv verify --manifest-path crates/gen-orb-mcp/Cargo.toml
 ```
+
+`just` wraps these (`just test`, `just audit`, `just msrv`, `just fmt`). Format
+with nightly first (`just fmt`, which uses `rustfmt-nightly.toml`), then confirm
+stable agrees. Re-run the format check after every edit.
+
+## Repository-specific rules
+
+- Red/green TDD: write the failing test, show it fail, then make it pass. Write
+  characterisation tests before refactoring and mutation-check them. Put
+  `#[cfg(test)]` modules at the end of the file.
+- `rust-version` is 1.91 in the workspace `Cargo.toml` and the `min_rust_version`
+  default in `.circleci/config.yml`. Keep them equal.
+- Tags: crate `gen-orb-mcp-v<version>`, workspace `v<version>`. nextsv derives
+  versions from them, so keep both at the same commit when starting a new
+  series. Never hand-edit versions; they come from Conventional Commits.
+- PRLOG.md links to git tags; when tags are renamed or moved, update the
+  `[Unreleased]` compare link and the version headers.
+- Run `/code-review` once per PR, on the final diff, before the commit. Report
+  the findings and stop. Docs-only PRs skip it.
+- File a follow-up as an issue as soon as it is found, labelled `investigate`,
+  with the evidence, why it was deferred, the options and a recommendation.
+
+Privacy: generated servers handle private orbs, so they must support private
+Docker registries, send no telemetry or external data, and run fully offline.
+
+## CI/CD
+
+- `.circleci/config.yml` runs the PR validation jobs from the
+  `jerus-org/circleci-toolkit` orb (pinned in the `orbs:` block; renovate bumps
+  it): commit-signature verification, builds, tests, doc build, idiomatic Rust,
+  security, coverage. It also validates and regenerates the orb.
+- `.circleci/release.yml` is a two-stage release: `calculate-versions` computes
+  versions with `nextsv` and persists them to the workspace; `release-crate`
+  and `release-prlog` read them from there. Pass values between jobs through
+  workspace persistence, not job parameters. Jobs that push to main pull first.
+  Version overrides default to the empty string for auto-detection.
+- `.circleci/update_prlog.yml` updates PRLOG.md.
+
+## GitHub interaction
+
+Prefer the `gh` CLI over direct API calls: it is the stable interface.
