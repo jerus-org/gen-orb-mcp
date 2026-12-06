@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - deps: update rust:1-slim-trixie docker digest to 391b75c(pr [#336])
+- deps: update dependency gen-circleci-orb to v0.2.7(pr [#337])
 
 ## [0.2.6] - 2026-10-25
 
@@ -1046,6 +1047,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#349]: https://github.com/jerus-org/gen-orb-mcp/pull/349
 [#350]: https://github.com/jerus-org/gen-orb-mcp/pull/350
 [#336]: https://github.com/jerus-org/gen-orb-mcp/pull/336
+[#337]: https://github.com/jerus-org/gen-orb-mcp/pull/337
 [Unreleased]: https://github.com/jerus-org/gen-orb-mcp/compare/v0.2.6...HEAD
 [0.2.6]: https://github.com/jerus-org/gen-orb-mcp/compare/v0.2.5...v0.2.6
 [0.2.5]: https://github.com/jerus-org/gen-orb-mcp/compare/v0.2.4...v0.2.5
