@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - deps: update dependency gen-circleci-orb to v0.2.7(pr [#337])
 - deps: update dependency gen-orb-mcp to v0.2.6(pr [#338])
 - deps: update rust crate anyhow to 1.0.105(pr [#339])
+- deps: update rust crate clap to 4.6.10(pr [#340])
 
 ## [0.2.6] - 2026-10-25
 
@@ -1052,6 +1053,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#337]: https://github.com/jerus-org/gen-orb-mcp/pull/337
 [#338]: https://github.com/jerus-org/gen-orb-mcp/pull/338
 [#339]: https://github.com/jerus-org/gen-orb-mcp/pull/339
+[#340]: https://github.com/jerus-org/gen-orb-mcp/pull/340
 [Unreleased]: https://github.com/jerus-org/gen-orb-mcp/compare/v0.2.6...HEAD
 [0.2.6]: https://github.com/jerus-org/gen-orb-mcp/compare/v0.2.5...v0.2.6
 [0.2.5]: https://github.com/jerus-org/gen-orb-mcp/compare/v0.2.4...v0.2.5
