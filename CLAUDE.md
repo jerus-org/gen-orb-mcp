@@ -60,6 +60,9 @@ Layout:
   do not edit them by hand.
 - `deny.toml`: advisory, licence and ban policy. It is the source of truth for
   advisory ignores; `.cargo/audit.toml` derives from it (`jci-audit sync`).
+- `pcu.toml` holds the `verify-signatures` policy. It is read from `main`, never
+  from the branch under review. Only GitHub App bot addresses go in its allow
+  list; people are trusted by being collaborators with write access.
 - Generated or derived, never edit by hand: `Cargo.lock`, `PRLOG.md` (pcu),
   the "update generated MCP server artifacts" commits made by CI.
 
@@ -104,8 +107,9 @@ Docker registries, send no telemetry or external data, and run fully offline.
 
 - `.circleci/config.yml` runs the PR validation jobs from the
   `jerus-org/circleci-toolkit` orb (pinned in the `orbs:` block; renovate bumps
-  it): commit-signature verification, builds, tests, doc build, idiomatic Rust,
-  security, coverage. It also validates and regenerates the orb.
+  it): commit-signature verification (reads `pcu.toml` from `main`), builds,
+  tests, doc build, idiomatic Rust, security, coverage. It also validates and
+  regenerates the orb.
 - `.circleci/release.yml` is a two-stage release: `calculate-versions` computes
   versions with `nextsv` and persists them to the workspace; `release-crate`
   and `release-prlog` read them from there. Pass values between jobs through
