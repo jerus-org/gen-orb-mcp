@@ -19,13 +19,15 @@ yanked = "warn"
 # gained feature gates (jerus-org/pcu#1028, #1035) and this crate took it with
 # `default-features = false`.
 #
-# Both entries below are unmaintained-crate warnings with no patched release.
+# Each entry below is an unmaintained-crate warning with no patched release.
 # Remove each when `cargo tree -i <crate>` is empty.
 ignore = [
     # Reached only through pcu, octocrate and pmcp. Tracked: jerus-org/pcu#1153.
     { id = "RUSTSEC-2026-0543", reason = "chrono is unmaintained; reached only through pcu, octocrate and pmcp" },
     # Reached only through trycmd, a dev-dependency (trycmd -> humantime-serde).
     { id = "RUSTSEC-2026-0542", reason = "humantime is unmaintained; reached only through the trycmd dev-dependency" },
+    # Reached through serde_yaml, a direct dependency. Tracked: jerus-org/gen-orb-mcp#348.
+    { id = "RUSTSEC-2024-0449", reason = "unsafe-libyaml is unmaintained; reached only through serde_yaml, which gen-orb-mcp depends on" },
 ]
 
 [licenses]
