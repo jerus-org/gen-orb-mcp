@@ -18,8 +18,8 @@ apt_packages = ["build-essential", "clang", "cmake"]
 # to date via customManagers (renovate.json), which also disables Renovate's
 # dockerfile manager on the generated orb/Dockerfile so this toml is the single
 # source of truth. Same image + digest for both stages (both rust:1-slim-trixie).
-builder_image = "rust:1-slim-trixie@sha256:1a939748a7cbab172de91a014e3804a97af1394a8c844faa67fce9401c4e40fb"
-base_image = "rust:1-slim-trixie@sha256:1a939748a7cbab172de91a014e3804a97af1394a8c844faa67fce9401c4e40fb"
+builder_image = "rust:1-slim-trixie@sha256:391b75c3f92c9be38199a8c5b93a4e05394f1b33e288aac99f327706f918a578"
+base_image = "rust:1-slim-trixie@sha256:391b75c3f92c9be38199a8c5b93a4e05394f1b33e288aac99f327706f918a578"
 
 # Auto-record: after `generate` regenerates the orb, the regenerate-orb CI job
 # GPG-signs a commit of the orb source and pushes it to the PR branch (for
