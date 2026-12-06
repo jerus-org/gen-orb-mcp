@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - docs-add organisation rules to CLAUDE.md(pr [#344])
 - chore-repair the audit baseline(pr [#345])
+- chore-pass cargo audit, toolkit 8.1.1(pr [#349])
 
 ## [0.2.6] - 2026-10-25
 
@@ -1037,6 +1038,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#344]: https://github.com/jerus-org/gen-orb-mcp/pull/344
 [#345]: https://github.com/jerus-org/gen-orb-mcp/pull/345
 [#347]: https://github.com/jerus-org/gen-orb-mcp/pull/347
+[#349]: https://github.com/jerus-org/gen-orb-mcp/pull/349
 [Unreleased]: https://github.com/jerus-org/gen-orb-mcp/compare/v0.2.6...HEAD
 [0.2.6]: https://github.com/jerus-org/gen-orb-mcp/compare/v0.2.5...v0.2.6
 [0.2.5]: https://github.com/jerus-org/gen-orb-mcp/compare/v0.2.4...v0.2.5
