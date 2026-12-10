@@ -93,7 +93,7 @@ pub fn filter_by_date(tags: &[TagWithDate], cutoff: Date) -> Vec<String> {
 /// When no system time zone can be determined (for example a container
 /// without `/etc/localtime`), jiff falls back to UTC, so this is the UTC date.
 pub fn today() -> Date {
-    jiff::Zoned::now().date()
+    jiff::ZonedDateTime::now().date()
 }
 
 /// Compute the cutoff `Date` from a duration string.
