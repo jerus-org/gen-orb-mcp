@@ -30,6 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - deps: lock file maintenance(pr [#355])
 - deps: update rust crate pmcp to 2.24.1(pr [#343])
 - deps: update rust crate jiff to 0.2.46(pr [#352])
+- deps: update rust crate serde_json to 1.0.157(pr [#353])
 
 ## [0.2.6] - 2026-10-25
 
@@ -1064,6 +1065,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#355]: https://github.com/jerus-org/gen-orb-mcp/pull/355
 [#343]: https://github.com/jerus-org/gen-orb-mcp/pull/343
 [#352]: https://github.com/jerus-org/gen-orb-mcp/pull/352
+[#353]: https://github.com/jerus-org/gen-orb-mcp/pull/353
 [Unreleased]: https://github.com/jerus-org/gen-orb-mcp/compare/v0.2.6...HEAD
 [0.2.6]: https://github.com/jerus-org/gen-orb-mcp/compare/v0.2.5...v0.2.6
 [0.2.5]: https://github.com/jerus-org/gen-orb-mcp/compare/v0.2.4...v0.2.5
