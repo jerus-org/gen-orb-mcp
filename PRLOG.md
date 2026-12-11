@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - chore-pass cargo audit, toolkit 8.1.1(pr [#349])
 - chore-add verify-signatures policy(pr [#350])
 - chore-Update deny.toml(pr [#356])
+- chore-fail verify job on external contributors(pr [#357])
 
 ### Fixed
 
@@ -1070,6 +1071,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#353]: https://github.com/jerus-org/gen-orb-mcp/pull/353
 [#354]: https://github.com/jerus-org/gen-orb-mcp/pull/354
 [#356]: https://github.com/jerus-org/gen-orb-mcp/pull/356
+[#357]: https://github.com/jerus-org/gen-orb-mcp/pull/357
 [Unreleased]: https://github.com/jerus-org/gen-orb-mcp/compare/v0.2.6...HEAD
 [0.2.6]: https://github.com/jerus-org/gen-orb-mcp/compare/v0.2.5...v0.2.6
 [0.2.5]: https://github.com/jerus-org/gen-orb-mcp/compare/v0.2.4...v0.2.5
