@@ -57,7 +57,7 @@ octocrate = { version = "2.2.0", default-features = false, features = [
 # ["ssh", "https"]). Without `https`, libgit2 is built with no TLS backend and
 # `save`'s git push fails at runtime ("there is no TLS stream available").
 # Enable them explicitly; `ssh` keeps SSH remotes working too.
-git2 = { version = "0.21.0", features = ["ssh", "https"] }
+git2 = { version = "0.22.0", features = ["ssh", "https"] }
 git2_credentials = "0.16.0"
 
 # Signed commit and GitHub App token push (for save --sign).
