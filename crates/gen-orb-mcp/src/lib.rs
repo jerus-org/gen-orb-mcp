@@ -14,6 +14,7 @@
 
 pub mod conformance_rule;
 pub mod consumer_parser;
+mod credential_handler;
 pub mod differ;
 pub mod generator;
 pub mod migrator;
@@ -1167,19 +1168,18 @@ fn save_create_commit(
 }
 
 fn save_git_push(repo: &git2::Repository) -> Result<()> {
-    // git2 0.21: StringArray::iter() yields Result<Option<&str>, Error>;
-    // keep the first valid UTF-8 remote name, defaulting to "origin".
+    // Keep the first valid UTF-8 remote name, defaulting to "origin".
     let remote_name = repo
         .remotes()?
         .iter()
-        .filter_map(|r| r.ok().flatten())
+        .filter_map(Result::ok)
         .next()
         .unwrap_or("origin")
         .to_string();
 
     let mut callbacks = git2::RemoteCallbacks::new();
     let git_config = repo.config()?;
-    let mut cred_handler = git2_credentials::CredentialHandler::new(git_config);
+    let mut cred_handler = credential_handler::CredentialHandler::new(git_config);
     callbacks.credentials(move |url, username, allowed| {
         cred_handler.try_next_credential(url, username, allowed)
     });

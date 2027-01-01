@@ -58,11 +58,10 @@ octocrate = { version = "2.2.0", default-features = false, features = [
 # `save`'s git push fails at runtime ("there is no TLS stream available").
 # Enable them explicitly; `ssh` keeps SSH remotes working too.
 git2 = { version = "0.22.0", features = ["ssh", "https"] }
-git2_credentials = "0.16.0"
 
 # Signed commit and GitHub App token push (for save --sign).
 # Needs pcu >= 0.6.22 for SignConfig::with_identity + with_signing_key.
-pcu = { version = "0.7.0", default-features = false }
+pcu = { version = "0.7.1", default-features = false }
 config = { version = "0.15.27", default-features = false, features = ["toml"] }
 
 # Testing
