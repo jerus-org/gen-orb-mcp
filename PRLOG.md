@@ -41,6 +41,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - deps: update dependency toolkit to v8.1.4(pr [#362])
 - deps: update rust crate pmcp to 2.28.0(pr [#363])
 - deps: update serde packages(pr [#364])
+- deps: update rust crate thiserror to 2.0.30(pr [#365])
 
 ## [0.2.6] - 2026-10-25
 
@@ -1086,6 +1087,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#362]: https://github.com/jerus-org/gen-orb-mcp/pull/362
 [#363]: https://github.com/jerus-org/gen-orb-mcp/pull/363
 [#364]: https://github.com/jerus-org/gen-orb-mcp/pull/364
+[#365]: https://github.com/jerus-org/gen-orb-mcp/pull/365
 [Unreleased]: https://github.com/jerus-org/gen-orb-mcp/compare/v0.2.6...HEAD
 [0.2.6]: https://github.com/jerus-org/gen-orb-mcp/compare/v0.2.5...v0.2.6
 [0.2.5]: https://github.com/jerus-org/gen-orb-mcp/compare/v0.2.4...v0.2.5
