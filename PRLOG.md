@@ -40,6 +40,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - deps: update dependency gen-circleci-orb to v0.2.9(pr [#361])
 - deps: update dependency toolkit to v8.1.4(pr [#362])
 - deps: update rust crate pmcp to 2.28.0(pr [#363])
+- deps: update serde packages(pr [#364])
 
 ## [0.2.6] - 2026-10-25
 
@@ -1084,6 +1085,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#361]: https://github.com/jerus-org/gen-orb-mcp/pull/361
 [#362]: https://github.com/jerus-org/gen-orb-mcp/pull/362
 [#363]: https://github.com/jerus-org/gen-orb-mcp/pull/363
+[#364]: https://github.com/jerus-org/gen-orb-mcp/pull/364
 [Unreleased]: https://github.com/jerus-org/gen-orb-mcp/compare/v0.2.6...HEAD
 [0.2.6]: https://github.com/jerus-org/gen-orb-mcp/compare/v0.2.5...v0.2.6
 [0.2.5]: https://github.com/jerus-org/gen-orb-mcp/compare/v0.2.4...v0.2.5
