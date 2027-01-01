@@ -37,6 +37,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - deps: lock file maintenance(pr [#358])
 - deps: update rust crate git2 to 0.22.0 [security](pr [#359])
 - deps: update rust:1-slim-trixie docker digest to 80ef3a3(pr [#360])
+- deps: update dependency gen-circleci-orb to v0.2.9(pr [#361])
 
 ## [0.2.6] - 2026-10-25
 
@@ -1078,6 +1079,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#358]: https://github.com/jerus-org/gen-orb-mcp/pull/358
 [#359]: https://github.com/jerus-org/gen-orb-mcp/pull/359
 [#360]: https://github.com/jerus-org/gen-orb-mcp/pull/360
+[#361]: https://github.com/jerus-org/gen-orb-mcp/pull/361
 [Unreleased]: https://github.com/jerus-org/gen-orb-mcp/compare/v0.2.6...HEAD
 [0.2.6]: https://github.com/jerus-org/gen-orb-mcp/compare/v0.2.5...v0.2.6
 [0.2.5]: https://github.com/jerus-org/gen-orb-mcp/compare/v0.2.4...v0.2.5
