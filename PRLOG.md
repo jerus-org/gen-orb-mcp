@@ -43,6 +43,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - deps: update serde packages(pr [#364])
 - deps: update rust crate thiserror to 2.0.30(pr [#365])
 - deps: update rust crate tokio to 1.55.1(pr [#366])
+- deps: update tracing packages(pr [#367])
 
 ## [0.2.6] - 2026-10-25
 
@@ -1090,6 +1091,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#364]: https://github.com/jerus-org/gen-orb-mcp/pull/364
 [#365]: https://github.com/jerus-org/gen-orb-mcp/pull/365
 [#366]: https://github.com/jerus-org/gen-orb-mcp/pull/366
+[#367]: https://github.com/jerus-org/gen-orb-mcp/pull/367
 [Unreleased]: https://github.com/jerus-org/gen-orb-mcp/compare/v0.2.6...HEAD
 [0.2.6]: https://github.com/jerus-org/gen-orb-mcp/compare/v0.2.5...v0.2.6
 [0.2.5]: https://github.com/jerus-org/gen-orb-mcp/compare/v0.2.4...v0.2.5
