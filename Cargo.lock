@@ -2462,9 +2462,9 @@ dependencies = [
 
 [[package]]
 name = "pmcp"
-version = "2.27.0"
+version = "2.28.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fa03d96cd8414cfff1844ac1ff8b307bd8c30194fd13800be4ce8084edb421f3"
+checksum = "2ebf5282a7fef4d6e49efb98358f75d288b4cf57b6dfcba83074be293e5dee27"
 dependencies = [
  "anyhow",
  "async-trait",
