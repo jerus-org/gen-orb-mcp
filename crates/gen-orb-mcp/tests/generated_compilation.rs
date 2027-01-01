@@ -73,6 +73,9 @@ fn fixture_orb() -> OrbDefinition {
 fn assert_compiles_without_warnings(dir: &Path) {
     let output = Command::new("cargo")
         .args(["check", "--color", "never"])
+        // The fixture resolves from scratch, so hold it to releases the
+        // running toolchain can build.
+        .env("CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS", "fallback")
         .current_dir(dir)
         .output()
         .expect("failed to run cargo check");

@@ -47,7 +47,6 @@ octocrate.workspace = true
 
 # Git operations (for save subcommand)
 git2.workspace = true
-git2_credentials.workspace = true
 
 # Signed commit and GitHub App token push (for save --sign)
 pcu.workspace = true
